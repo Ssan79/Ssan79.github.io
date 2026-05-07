@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saravanan Lakshmanan – DevOps & Cloud Security Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f;
+  --ink2:#3a3a3a;
+  --ink3:#7a7a7a;
+  --bg:#f5f3ee;
+  --bg2:#eceae3;
+  --bg3:#fff;
+  --accent:#1a3a5c;
+  --accent2:#c8490a;
+  --accent3:#1e7f5e;
+  --border:#d4cfc4;
+  --tag-bg:#e2dfd7;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:52px;
+}
+.nav-logo{
+  font-family:'Fraunces',serif;
+  font-size:17px;font-weight:700;
+  color:var(--ink);letter-spacing:-0.02em;
+}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{
+  font-size:13px;color:var(--ink3);text-decoration:none;
+  letter-spacing:0.04em;font-weight:500;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#fff;
+  font-size:12px;font-weight:500;
+  padding:7px 16px;border-radius:4px;
+  text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;
+  transition:background 0.2s;
+}
+.nav-cta:hover{background:#0c2440}
+
+/* HERO */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:88vh;
+}
+.hero-left{
+  background:var(--accent);
+  color:#fff;
+  padding:5rem 3.5rem 4rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-label{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:0.12em;
+  color:rgba(255,255,255,0.5);
+  text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-name{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-0.03em;
+}
+.hero-name em{
+  font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.65);
+}
+.hero-tagline{
+  margin-top:2rem;
+  font-size:15px;line-height:1.7;
+  color:rgba(255,255,255,0.75);
+  max-width:340px;
+}
+.hero-badges{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:2.5rem;
+}
+.badge{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.08em;
+  padding:5px 10px;border-radius:3px;
+  background:rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.8);
+  border:1px solid rgba(255,255,255,0.2);
+}
+.hero-cta-group{margin-top:auto;padding-top:3rem;display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:#fff;color:var(--accent);
+  font-size:12px;font-weight:500;
+  padding:10px 22px;border-radius:4px;
+  text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;
+  transition:background 0.2s;
+}
+.btn-primary:hover{background:#dce8f5}
+.btn-ghost{
+  background:transparent;color:rgba(255,255,255,0.7);
+  font-size:12px;font-weight:500;
+  padding:10px 22px;border-radius:4px;
+  text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.25);
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.6);color:#fff}
+
+.hero-right{
+  background:var(--bg3);
+  padding:4rem 3rem;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.availability-banner{
+  background:#eaf7f1;border:1px solid #a8dec8;
+  border-radius:6px;padding:14px 18px;
+  display:flex;align-items:center;gap:10px;
+}
+.dot-green{
+  width:8px;height:8px;border-radius:50%;
+  background:#1e7f5e;flex-shrink:0;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.availability-text{font-size:13px;color:#0f4a34;font-weight:500}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.stat{background:var(--bg3);padding:1.5rem 1.25rem}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:2.2rem;font-weight:700;
+  color:var(--accent);line-height:1;
+}
+.stat-label{font-size:12px;color:var(--ink3);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em}
+
+.quick-links h3{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);margin-bottom:12px;font-weight:500}
+.link-row{display:flex;flex-direction:column;gap:8px}
+.link-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:6px;
+  background:var(--bg);border:1px solid var(--border);
+  text-decoration:none;color:var(--ink);
+  font-size:13px;font-weight:500;
+  transition:border-color 0.2s,background 0.2s;
+}
+.link-item:hover{border-color:var(--accent);background:#edf3fa}
+.link-icon{
+  width:28px;height:28px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.li-gh{background:#1a1a1a;color:#fff}
+.li-li{background:#0077b5;color:#fff}
+.li-bk{background:var(--accent2);color:#fff}
+
+/* SECTIONS */
+.section{padding:5rem 4rem;max-width:1100px;margin:0 auto}
+.section-header{
+  display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem;
+}
+.section-num{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--ink3);letter-spacing:0.12em;
+}
+.section-title{
+  font-family:'Fraunces',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--ink);letter-spacing:-0.02em;
+}
+
+/* EXPERTISE */
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.exp-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:1.75rem 1.5rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.exp-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.exp-icon{
+  width:36px;height:36px;border-radius:6px;
+  margin-bottom:1rem;display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.ei-cloud{background:#e8f1fa;color:var(--accent)}
+.ei-sec{background:#fdeee8;color:var(--accent2)}
+.ei-git{background:#e8f5ef;color:var(--accent3)}
+.ei-plat{background:#f0eeff;color:#5b47cc}
+.ei-devops{background:#fff6e0;color:#a07000}
+.ei-auto{background:#fce8ec;color:#b02a4a}
+.exp-card h3{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13px;color:var(--ink3);line-height:1.6}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.exp-tag{
+  font-family:'DM Mono',monospace;
+  font-size:10px;padding:3px 8px;border-radius:3px;
+  background:var(--tag-bg);color:var(--ink2);
+}
+
+/* PROJECT */
+.project-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 2fr;
+  margin-bottom:1.5rem;
+  transition:border-color 0.2s;
+}
+.project-card:hover{border-color:var(--accent)}
+.project-visual{
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+  font-size:3.5rem;
+}
+.project-body{padding:1.75rem 2rem}
+.project-meta{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.project-lang{
+  font-family:'DM Mono',monospace;
+  font-size:10px;padding:3px 8px;border-radius:3px;
+  background:#fff5d6;color:#8a6000;
+}
+.project-stars{
+  font-family:'DM Mono',monospace;
+  font-size:10px;color:var(--ink3);
+}
+.project-body h3{
+  font-family:'Fraunces',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;
+}
+.project-body p{font-size:13px;color:var(--ink2);line-height:1.65;margin-bottom:1rem}
+.project-link{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:0.06em;
+  color:var(--accent);text-decoration:none;
+  text-transform:uppercase;font-weight:500;
+  border-bottom:1px solid currentColor;
+  padding-bottom:1px;
+}
+
+/* BOOK CALLOUT */
+.book-callout{
+  background:linear-gradient(135deg,#1a3a5c 60%,#0c2440);
+  border-radius:14px;
+  padding:3rem 3.5rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:2rem;align-items:center;
+  color:#fff;margin:0;
+}
+.book-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.14em;
+  color:rgba(255,255,255,0.5);text-transform:uppercase;
+  margin-bottom:12px;
+}
+.book-title{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;font-weight:700;
+  letter-spacing:-0.02em;line-height:1.2;
+  margin-bottom:12px;
+}
+.book-title em{font-style:italic;color:rgba(255,255,255,0.7)}
+.book-desc{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.65}
+.book-cover{
+  width:100px;height:140px;
+  background:#c8490a;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:13px;font-weight:700;
+  color:#fff;text-align:center;padding:8px;line-height:1.3;
+  flex-shrink:0;
+  box-shadow:8px 8px 0 rgba(0,0,0,0.3);
+}
+
+/* CONTACT */
+.contact-section{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:5rem 4rem;
+  text-align:center;
+}
+.contact-section h2{
+  font-family:'Fraunces',serif;
+  font-size:2.5rem;font-weight:700;
+  letter-spacing:-0.03em;margin-bottom:1rem;
+}
+.contact-section p{
+  color:var(--ink3);font-size:15px;max-width:480px;
+  margin:0 auto 2rem;
+}
+.contact-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cbtn{
+  padding:12px 28px;border-radius:6px;
+  font-size:13px;font-weight:500;letter-spacing:0.04em;
+  text-decoration:none;text-transform:uppercase;
+  transition:all 0.2s;
+}
+.cbtn-primary{background:var(--accent);color:#fff}
+.cbtn-primary:hover{background:#0c2440}
+.cbtn-secondary{background:transparent;color:var(--ink);border:1px solid var(--border)}
+.cbtn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* FOOTER */
+footer{
+  padding:1.5rem 4rem;background:var(--bg);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-size:12px;color:var(--ink3)}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{min-height:60vh}
+  .expertise-grid{grid-template-columns:1fr}
+  .project-card{grid-template-columns:1fr}
+  .project-visual{height:80px;font-size:2rem}
+  .book-callout{grid-template-columns:1fr}
+  .book-cover{display:none}
+  .section{padding:3rem 1.5rem}
+  nav .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">SL.</span>
+  <div class="nav-links">
+    <a href="#expertise">Expertise</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://www.linkedin.com/in/saravananlakshmanan/" class="nav-cta" target="_blank">Open to Hire →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <p class="hero-label">Portfolio · Senior Engineer</p>
+      <h1 class="hero-name">Saravanan<br><em>Lakshmanan</em></h1>
+      <p class="hero-tagline">Senior DevOps &amp; Cloud Security Leader building resilient platforms on Azure, GitOps workflows, and enterprise-grade automation.</p>
+      <div class="hero-badges">
+        <span class="badge">Azure</span>
+        <span class="badge">GitOps</span>
+        <span class="badge">Platform Engineering</span>
+        <span class="badge">Cloud Security</span>
+        <span class="badge">Ansible</span>
+        <span class="badge">Terraform</span>
+      </div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="https://www.linkedin.com/in/saravananlakshmanan/" class="btn-primary" target="_blank">LinkedIn Profile</a>
+      <a href="https://github.com/Ssan79" class="btn-ghost" target="_blank">View GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="availability-banner">
+      <span class="dot-green"></span>
+      <span class="availability-text">Open to opportunities in Sweden &amp; EU</span>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years in DevOps &amp; Cloud</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Azure</div>
+        <div class="stat-label">Primary Cloud Platform</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Published Book</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">EU</div>
+        <div class="stat-label">Work Experience</div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <h3>Find me online</h3>
+      <div class="link-row">
+        <a href="https://github.com/Ssan79" class="link-item" target="_blank">
+          <span class="link-icon li-gh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          </span>
+          GitHub · Ssan79
+        </a>
+        <a href="https://www.linkedin.com/in/saravananlakshmanan/" class="link-item" target="_blank">
+          <span class="link-icon li-li">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </span>
+          LinkedIn · saravananlakshmanan
+        </a>
+        <a href="#about" class="link-item">
+          <span class="link-icon li-bk">📖</span>
+          Author · The DevOps Mokitas
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section" id="expertise">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Areas of expertise</h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="exp-icon ei-cloud">☁️</div>
+      <h3>Azure Cloud Architecture</h3>
+      <p>Designing scalable, resilient cloud infrastructure on Microsoft Azure with a focus on cost efficiency and high availability.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Azure</span>
+        <span class="exp-tag">ARM Templates</span>
+        <span class="exp-tag">AKS</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon ei-sec">🔐</div>
+      <h3>Cloud Security</h3>
+      <p>Implementing zero-trust architectures, identity management, and security compliance across cloud and hybrid environments.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Zero Trust</span>
+        <span class="exp-tag">RBAC</span>
+        <span class="exp-tag">Defender</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon ei-git">🔀</div>
+      <h3>GitOps &amp; CI/CD</h3>
+      <p>Building automated delivery pipelines and GitOps workflows that ensure reliable, auditable deployments at scale.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">ArgoCD</span>
+        <span class="exp-tag">FluxCD</span>
+        <span class="exp-tag">GitHub Actions</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon ei-plat">🏗️</div>
+      <h3>Platform Engineering</h3>
+      <p>Creating internal developer platforms that abstract infrastructure complexity and enable self-service for engineering teams.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Backstage</span>
+        <span class="exp-tag">Kubernetes</span>
+        <span class="exp-tag">Helm</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon ei-devops">⚙️</div>
+      <h3>Infrastructure as Code</h3>
+      <p>Managing cloud infrastructure declaratively with Terraform, Bicep, and Ansible to ensure reproducibility and drift prevention.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Terraform</span>
+        <span class="exp-tag">Ansible</span>
+        <span class="exp-tag">Bicep</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon ei-auto">🤖</div>
+      <h3>Automation &amp; Tooling</h3>
+      <p>Building developer tools and automation frameworks that eliminate toil and accelerate engineering velocity across teams.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Python</span>
+        <span class="exp-tag">Bash</span>
+        <span class="exp-tag">PowerShell</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<section class="section" id="projects">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Featured projects</h2>
+  </div>
+
+  <div class="project-card">
+    <div class="project-visual">🎭</div>
+    <div class="project-body">
+      <div class="project-meta">
+        <span class="project-lang">HTML · JavaScript</span>
+        <span class="project-stars">⭐ 1 star</span>
+      </div>
+      <h3>PlayBook Generator</h3>
+      <p>A browser-based visual editor for generating Ansible playbooks without writing YAML by hand. Drag, configure, and export production-ready automation playbooks directly from the UI — lowering the barrier to infrastructure automation for teams new to Ansible.</p>
+      <a href="https://github.com/Ssan79/PlayBookGenerator" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+  </div>
+
+  <div class="project-card" style="opacity:0.7;border-style:dashed">
+    <div class="project-visual" style="background:var(--bg2)">💡</div>
+    <div class="project-body">
+      <div class="project-meta">
+        <span class="project-lang">Coming Soon</span>
+      </div>
+      <h3>More projects on the way</h3>
+      <p>This portfolio is designed to grow with your GitHub. Add new repositories and they'll slot right in here. Consider pinning 2–3 more repos on GitHub to showcase breadth across Azure, security, and GitOps.</p>
+      <a href="https://github.com/Ssan79" class="project-link" target="_blank">See all repos →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- BOOK SECTION -->
+<section class="section" id="about">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Published work</h2>
+  </div>
+  <div class="book-callout">
+    <div>
+      <p class="book-label">Author · 2024</p>
+      <h3 class="book-title">The DevOps <em>Mokitas</em></h3>
+      <p class="book-desc">A practitioner's guide to the unspoken challenges in DevOps transformation — from organizational dynamics to platform engineering realities. Written from years of hands-on experience leading cloud and DevOps practices across enterprises.</p>
+    </div>
+    <div class="book-cover">The DevOps Mokitas</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2>Let's build something.</h2>
+  <p>Open to senior DevOps, Cloud Security, and Platform Engineering roles in Sweden, the Netherlands, and across the EU. Sponsorship-friendly employers welcome.</p>
+  <div class="contact-buttons">
+    <a href="https://www.linkedin.com/in/saravananlakshmanan/" class="cbtn cbtn-primary" target="_blank">Connect on LinkedIn</a>
+    <a href="https://github.com/Ssan79" class="cbtn cbtn-secondary" target="_blank">View GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>Saravanan Lakshmanan · Kuala Lumpur → EU</p>
+  <p>github.com/Ssan79</p>
+</footer>
+
+</body>
+</html>
